@@ -50,5 +50,10 @@ aliveStatusCodes:
   - 200
   - 206
   - 301
+  # A site outage doesn't mean the link is dead
+  - 502
+  - 503
+  - 504
+  - 522
 
 #modifiedFilesOnly: true
