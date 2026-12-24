@@ -281,6 +281,7 @@ func TestCreateGlobalDdevDir(t *testing.T) {
 // TestCopyGlobalDdevDir checks to make sure that DDEV will use
 // ddev folder in user's custom dir $DDEV_XDG_CONFIG_HOME/ddev instead of ~/.ddev
 func TestCopyGlobalDdevDir(t *testing.T) {
+	testcommon.SkipIfRepeated(t)
 	assert := asrt.New(t)
 	origDir, _ := os.Getwd()
 	tmpXdgConfigHomeDir := testcommon.CopyGlobalDdevDir(t)
@@ -361,6 +362,7 @@ func TestGetGlobalDdevDirLocation(t *testing.T) {
 
 // TestPoweroffOnNewVersion checks that a poweroff happens when a new DDEV version is deployed
 func TestPoweroffOnNewVersion(t *testing.T) {
+	testcommon.SkipIfRepeated(t)
 	if nodeps.IsWSL2() && dockerutil.IsDockerDesktop() {
 		t.Skip("Fails on Docker Desktop because of the apparent removal of ~/.docker, skipping")
 	}
@@ -466,6 +468,7 @@ func TestPoweroffOnNewVersion(t *testing.T) {
 
 // TestNoPoweroffPromptWhenStopped checks that poweroff prompt is skipped when containers are already stopped
 func TestNoPoweroffPromptWhenStopped(t *testing.T) {
+	testcommon.SkipIfRepeated(t)
 	if !nodeps.IsLinux() {
 		t.Skip("No need to test except on Linux")
 	}
@@ -542,6 +545,7 @@ func TestNoPoweroffPromptWhenStopped(t *testing.T) {
 // recorded even when confirmation is skipped with `-y`.
 // See https://github.com/ddev/ddev/issues/8520
 func TestLastStartedVersionUpdatedByAnyStart(t *testing.T) {
+	testcommon.SkipIfRepeated(t)
 	if !nodeps.IsLinux() {
 		t.Skip("No need to test except on Linux")
 	}
